@@ -11,5 +11,17 @@ const employees = [
   { id: 10, name: "Gwen Grollmann" },
 ];
 
+export function getEmployees() {
+  return employees;
+}
+
+export function addEmployee(text) {
+  const lastEmployee = employees[employees.length - 1];
+  const newId = lastEmployee.id + 1;
+  const newEmployee = {id: newId, name: text}
+  employees.push(newEmployee);
+  return newEmployee;
+}
+
 /* WARNING: this must remain the default export in order for the tests to work! */
 export default employees;
